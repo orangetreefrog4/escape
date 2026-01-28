@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dbyje8bsp4no1"]
+
+[ext_resource type="Script" uid="uid://byy44d28pat6a" path="res://scenes/game/game.gd" id="1_7h61r"]
+[ext_resource type="Script" uid="uid://5jr41ykso14t" path="res://scenes/game/player.gd" id="2_7h61r"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7h61r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7h61r"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6w7gq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dd427"]
+
+[node name="Node3D" type="Node3D" unique_id=1766242890]
+script = ExtResource("1_7h61r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=736948933]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1598200225]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("PlaneMesh_7h61r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1650860570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_7h61r")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=360138364]
+transform = Transform3D(1, 0, 0, 0, -0.96592593, 0.258819, 0, -0.258819, -0.96592593, 0, 2, -5)
+shadow_enabled = true
+spot_range = 4096.0
+spot_attenuation = 0.0
+
+[node name="Player" type="RigidBody3D" parent="." unique_id=1705163972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+gravity_scale = 1.025
+script = ExtResource("2_7h61r")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1931891189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1483955470]
+shape = SubResource("CapsuleShape3D_6w7gq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=2036620334]
+mesh = SubResource("CapsuleMesh_dd427")
